@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>SENSI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{
+ text-align:center;
+ padding:25px 0;
+}
+h1{
+ color:#16d9ff;
+ font-size:36px;
+ text-shadow:0 0 15px #009dff;
+}
+p{color:#91a9c4}
+.card{
+ background:#111d30;
+ border:1px solid #164d70;
+ border-radius:15px;
+ padding:18px;
+ margin:15px 0;
+}
+button{
+ background:#00bfff;
+ color:#00111c;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ font-weight:bold;
+ width:100%;
+}
+input{
+ width:100%;
+ accent-color:#00cfff;
+}
+.valor{
+ color:#00d9ff;
+ font-size:20px;
+ font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>SENSI PRO</h1>
+<p>SEU CONTROLE. SUA PRECISÃO.</p>
+</header>
+
+<div class="card">
+<h2>🎯 Configuração de sensibilidade</h2>
+<div id="sliders"></div>
+<button onclick="salvar()">SALVAR CONFIGURAÇÃO</button>
+</div>
+
+<div class="card">
+<h2>📱 Meu aparelho</h2>
+<input id="celular" placeholder="Digite o modelo do celular">
+</div>
+
+<script>
+const nomes=[
+"Sensibilidade Geral",
+"Ponto Vermelho",
+"Mira 2x",
+"Mira 4x",
+"Mira AWM",
+"Olhadinha"
+];
+
+const area=document.getElementById("sliders");
+
+nomes.forEach((nome,i)=>{
+ area.innerHTML+=`
+ <p>${nome}: <span class="valor" id="v${i}">100</span></p>
+ <input type="range" min="0" max="200" value="100"
+ oninput="document.getElementById('v${i}').textContent=this.value">
+ `;
+});
+
+function salvar(){
+ const dados=[...document.querySelectorAll('input[type="range"]')]
+ .map(x=>x.value);
+ localStorage.setItem("sensi",JSON.stringify(dados));
+ alert("Configuração salva com sucesso!");
+}
+</script>
+</body>
+</html>

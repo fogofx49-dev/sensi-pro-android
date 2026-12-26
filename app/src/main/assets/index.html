@@ -8,108 +8,53 @@
 <title>SENSI PRO</title>
 
 <style>
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 body{
- margin:0;
- padding:18px;
- background:#080d18;
- color:#fff;
- font-family:Arial,sans-serif;
+ margin:0;padding:18px;background:#080d18;color:#fff;
+ font-family:Arial,sans-serif
 }
-header{
- text-align:center;
- padding:22px 10px;
-}
+header{text-align:center;padding:22px 10px}
 header h1{
- font-size:38px;
- color:#19d9ff;
- text-shadow:0 0 18px #009dff;
- margin:5px;
+ font-size:38px;color:#19d9ff;
+ text-shadow:0 0 18px #009dff;margin:5px
 }
-header p{
- color:#8daac5;
- letter-spacing:2px;
- font-size:11px;
-}
+header p{color:#8daac5;letter-spacing:2px;font-size:11px}
 .card{
- background:#111d30;
- border:1px solid #164d70;
- border-radius:16px;
- padding:18px;
- margin:16px 0;
- box-shadow:0 0 15px #001c3440;
+ background:#111d30;border:1px solid #164d70;
+ border-radius:16px;padding:18px;margin:16px 0;
+ box-shadow:0 0 15px #001c3440
 }
-h3{
- color:#19d9ff;
- margin-top:0;
-}
+h3{color:#19d9ff;margin-top:0}
 label{
- display:block;
- margin:13px 0 7px;
- color:#b7d5ed;
- font-size:14px;
+ display:block;margin:13px 0 7px;
+ color:#b7d5ed;font-size:14px
 }
 select,input{
- width:100%;
- padding:13px;
- border-radius:9px;
- background:#091526;
- color:white;
- border:1px solid #1676a5;
+ width:100%;padding:13px;border-radius:9px;
+ background:#091526;color:white;border:1px solid #1676a5
 }
-input[type=range]{
- padding:0;
- accent-color:#00cfff;
-}
-.valor{
- color:#19dfff;
- font-weight:bold;
-}
+input[type=range]{padding:0;accent-color:#00cfff}
+.valor{color:#19dfff;font-weight:bold}
 button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border:0;
- border-radius:10px;
- background:#00cfff;
- color:#00121d;
- font-weight:bold;
- font-size:14px;
- cursor:pointer;
+ width:100%;padding:14px;margin-top:10px;border:0;
+ border-radius:10px;background:#00cfff;color:#00121d;
+ font-weight:bold;font-size:14px;cursor:pointer
 }
 button.secondary{
- background:#18314b;
- color:#20dfff;
- border:1px solid #1676a5;
+ background:#18314b;color:#20dfff;border:1px solid #1676a5
 }
-button.danger{
- background:#481b2b;
- color:#ff8ba9;
-}
-small{
- color:#819db8;
-}
+button.danger{background:#481b2b;color:#ff8ba9}
+small{color:#819db8}
 .resultado{
- background:#091526;
- border:1px solid #1676a5;
- border-radius:10px;
- padding:12px;
- margin-top:12px;
+ background:#091526;border:1px solid #1676a5;
+ border-radius:10px;padding:12px;margin-top:12px
 }
-.item{
- border-bottom:1px solid #20354a;
- padding:10px 0;
-}
-.item:last-child{
- border:0;
-}
-footer{
- text-align:center;
- color:#55718b;
- padding:20px 0;
- font-size:11px;
+.item{border-bottom:1px solid #20354a;padding:10px 0}
+.item:last-child{border:0}
+footer{text-align:center;color:#55718b;padding:20px 0;font-size:11px}
+.aviso{
+ color:#9ab5ca;font-size:12px;line-height:1.5;
+ margin-top:12px
 }
 </style>
 </head>
@@ -143,7 +88,6 @@ footer{
 <label>Modelo do aparelho</label>
 <input id="modelo" list="modelos"
 placeholder="Digite ou selecione seu celular">
-
 <datalist id="modelos"></datalist>
 </div>
 
@@ -169,25 +113,15 @@ GERAR SENSIBILIDADE AUTOMÁTICA
 <h3>🎮 CONFIGURAÇÃO MANUAL</h3>
 <div id="controles"></div>
 
-<button onclick="salvar()">
-💾 SALVAR CONFIGURAÇÃO
-</button>
-
-<button class="secondary" onclick="carregar()">
-📂 CARREGAR CONFIGURAÇÃO
-</button>
-
-<button class="secondary" onclick="padrao()">
-↩ RESTAURAR PADRÃO
-</button>
+<button onclick="salvar()">💾 SALVAR CONFIGURAÇÃO</button>
+<button class="secondary" onclick="carregar()">📂 CARREGAR CONFIGURAÇÃO</button>
+<button class="secondary" onclick="padrao()">↩ RESTAURAR PADRÃO</button>
 </div>
 
 <div class="card">
 <h3>📋 HISTÓRICO DE CONFIGURAÇÕES</h3>
 <div id="salvas">Nenhuma configuração salva.</div>
-<button class="danger" onclick="apagarHistorico()">
-APAGAR HISTÓRICO
-</button>
+<button class="danger" onclick="apagarHistorico()">APAGAR HISTÓRICO</button>
 </div>
 
 <footer>
@@ -196,127 +130,161 @@ CONFIGURAÇÕES PERSONALIZÁVEIS
 </footer>
 
 <script>
-
 const nomes=[
-"Geral",
-"Ponto Vermelho",
-"Mira 2x",
-"Mira 4x",
-"Mira AWM",
-"Olhadinha"
+ "Geral","Ponto Vermelho","Mira 2x",
+ "Mira 4x","Mira AWM","Olhadinha"
 ];
 
 const marcas={
-"Samsung":[
-"Galaxy A15","Galaxy A25","Galaxy A35",
-"Galaxy A55","Galaxy S23","Galaxy S24",
-"Galaxy S25"
-],
-"Motorola":[
-"Moto G54","Moto G84","Moto G85",
-"Edge 50","Edge 60"
-],
-"Xiaomi":[
-"Xiaomi 13","Xiaomi 14","Xiaomi 15",
-"Redmi Note 13","Redmi Note 14"
-],
-"Redmi":[
-"Redmi 13C","Redmi Note 13",
-"Redmi Note 14"
-],
-"POCO":[
-"POCO X6","POCO X6 Pro","POCO X7",
-"POCO F6","POCO F7"
-],
-"Realme":[
-"Realme C55","Realme C67",
-"Realme 12","Realme 13 Pro"
-],
-"OPPO":[
-"OPPO A58","OPPO A79",
-"OPPO Reno 11","OPPO Reno 12"
-],
-"ASUS ROG":[
-"ROG Phone 6","ROG Phone 7",
-"ROG Phone 8","ROG Phone 9"
-],
-"Infinix":[
-"Hot 40","Hot 50","Note 40","GT 20 Pro"
-],
-"Tecno":[
-"Spark 20","Spark 30",
-"Camon 30","Pova 6"
-],
-"Apple iPhone":[
-"iPhone 11","iPhone 12","iPhone 13",
-"iPhone 14","iPhone 15","iPhone 16",
-"iPhone 17"
-]
+ "Samsung":["Galaxy A15","Galaxy A25","Galaxy A35","Galaxy A55","Galaxy S23","Galaxy S24","Galaxy S25"],
+ "Motorola":["Moto G54","Moto G84","Moto G85","Edge 50","Edge 60"],
+ "Xiaomi":["Xiaomi 13","Xiaomi 14","Xiaomi 15","Redmi Note 13","Redmi Note 14"],
+ "Redmi":["Redmi 13C","Redmi Note 13","Redmi Note 14"],
+ "POCO":["POCO X6","POCO X6 Pro","POCO X7","POCO F6","POCO F7"],
+ "Realme":["Realme C55","Realme C67","Realme 12","Realme 13 Pro"],
+ "OPPO":["OPPO A58","OPPO A79","OPPO Reno 11","OPPO Reno 12"],
+ "ASUS ROG":["ROG Phone 6","ROG Phone 7","ROG Phone 8","ROG Phone 9"],
+ "Infinix":["Hot 40","Hot 50","Note 40","GT 20 Pro"],
+ "Tecno":["Spark 20","Spark 30","Camon 30","Pova 6"],
+ "Apple iPhone":["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16","iPhone 17"]
 };
 
 const perfis={
-capa:[180,170,160,150,100,140],
-agressivo:[170,160,150,140,100,150],
-equilibrado:[140,130,120,110,90,120],
-precisao:[130,120,110,100,80,110]
+ capa:[180,170,160,150,100,140],
+ agressivo:[170,160,150,140,100,150],
+ equilibrado:[140,130,120,110,90,120],
+ precisao:[130,120,110,100,80,110]
 };
 
+let ultimoResultado=null;
+
+function escapar(texto){
+ return String(texto??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
 function carregarModelos(){
-
  const marca=document.getElementById("marca").value;
-
  document.getElementById("modelos").innerHTML=
- (marcas[marca]||[])
- .map(x=>`<option value="${x}">`)
- .join("");
+ (marcas[marca]||[]).map(x=>
+ `<option value="${escapar(x)}">`
+ ).join("");
+}
+
+function analisarAparelho(){
+ const marca=document.getElementById("marca").value;
+ const modelo=document.getElementById("modelo").value.trim().toLowerCase();
+
+ if(!marca || !modelo){
+ return {
+ nivel:"Perfil genérico",
+ ajuste:0,
+ descricao:"Informe a marca e o modelo para personalizar a sugestão."
+ };
+ }
+
+ const premium=[
+ "galaxy s","edge 50","edge 60","xiaomi 13","xiaomi 14",
+ "xiaomi 15","poco f6","poco f7","poco x6 pro","poco x7",
+ "rog phone","gt 20 pro","iphone 13","iphone 14",
+ "iphone 15","iphone 16","iphone 17"
+ ];
+
+ const intermediario=[
+ "galaxy a25","galaxy a35","galaxy a55",
+ "moto g84","moto g85","redmi note",
+ "realme 12","realme 13","reno 11","reno 12",
+ "note 40","hot 50","pova 6","iphone 11","iphone 12"
+ ];
+
+ if(premium.some(x=>modelo.includes(x))){
+ return {
+ nivel:"Perfil de desempenho avançado",
+ ajuste:4,
+ descricao:"Sugestão com pequeno ajuste inicial para este perfil."
+ };
+ }
+
+ if(intermediario.some(x=>modelo.includes(x))){
+ return {
+ nivel:"Perfil intermediário",
+ ajuste:0,
+ descricao:"Sugestão inicial equilibrada para este perfil."
+ };
+ }
+
+ return {
+ nivel:"Perfil de entrada ou não identificado",
+ ajuste:-4,
+ descricao:"Sugestão conservadora. O modelo não possui classificação específica."
+ };
 }
 
 function criarControles(valores=[100,100,100,100,100,100]){
-
  document.getElementById("controles").innerHTML=
  nomes.map((nome,i)=>`
  <label>
  ${nome}:
  <span class="valor" id="v${i}">${valores[i]}</span>
  </label>
-
- <input type="range"
- min="0"
- max="200"
+ <input type="range" min="0" max="200"
  value="${valores[i]}"
  oninput="document.getElementById('v${i}').textContent=this.value">
  `).join("");
-
 }
 
 function valores(){
-
- return [
- ...document.querySelectorAll('#controles input')
- ].map(x=>Number(x.value));
-
+ return [...document.querySelectorAll("#controles input")]
+ .map(x=>Number(x.value));
 }
 
 function gerarSensi(){
-
+ const marca=document.getElementById("marca").value;
+ const modelo=document.getElementById("modelo").value.trim();
  const perfil=document.getElementById("perfil").value;
 
- const valoresGerados=perfis[perfil]||perfis.equilibrado;
+ if(!marca || !modelo){
+ alert("Selecione a marca e informe o modelo do aparelho.");
+ return;
+ }
 
- criarControles(valoresGerados);
+ const aparelho=analisarAparelho();
+ const base=perfis[perfil]||perfis.equilibrado;
+
+ const gerados=base.map((v,i)=>{
+ let ajuste=aparelho.ajuste;
+
+ // Ajuste mais discreto nas miras de maior ampliação.
+ if(i===3 || i===4) ajuste=Math.round(ajuste/2);
+
+ return Math.max(0,Math.min(200,v+ajuste));
+ });
+
+ criarControles(gerados);
+
+ ultimoResultado={
+ marca,modelo,perfil,aparelho, valores:gerados
+ };
 
  document.getElementById("resultado").innerHTML=`
  <div class="resultado">
- <h3>✅ SUGESTÃO GERADA</h3>
- <p>Perfil: ${perfil.toUpperCase()}</p>
- <p>Ajuste os valores abaixo conforme sua preferência.</p>
+ <h3>✅ ANÁLISE CONCLUÍDA</h3>
+ <p><strong>Aparelho:</strong> ${escapar(marca)} ${escapar(modelo)}</p>
+ <p><strong>Estilo:</strong> ${escapar(perfil.toUpperCase())}</p>
+ <p><strong>Classificação:</strong> ${escapar(aparelho.nivel)}</p>
+ <p>${escapar(aparelho.descricao)}</p>
+ <h3>VALORES SUGERIDOS</h3>
+ ${nomes.map((n,i)=>`
+ <div class="item">${escapar(n)}: <strong>${gerados[i]}</strong></div>
+ `).join("")}
+ <p class="aviso">Estas são sugestões iniciais, não medições do aparelho. Ajuste os controles conforme sua experiência no jogo.</p>
  </div>
  `;
-
 }
 
 function salvar(){
-
  const dados={
  marca:document.getElementById("marca").value,
  modelo:document.getElementById("modelo").value,
@@ -325,28 +293,21 @@ function salvar(){
  data:new Date().toLocaleString("pt-BR")
  };
 
- let lista=JSON.parse(
- localStorage.getItem("sensipro")||"[]"
- );
+ if(!dados.marca || !dados.modelo){
+ alert("Informe a marca e o modelo antes de salvar.");
+ return;
+ }
 
+ let lista=JSON.parse(localStorage.getItem("sensipro")||"[]");
  lista.push(dados);
 
- localStorage.setItem(
- "sensipro",
- JSON.stringify(lista)
- );
-
+ localStorage.setItem("sensipro",JSON.stringify(lista));
  mostrarSalvas();
-
  alert("Configuração salva com sucesso!");
-
 }
 
 function carregar(){
-
- let lista=JSON.parse(
- localStorage.getItem("sensipro")||"[]"
- );
+ let lista=JSON.parse(localStorage.getItem("sensipro")||"[]");
 
  if(!lista.length){
  alert("Nenhuma configuração encontrada.");
@@ -356,35 +317,24 @@ function carregar(){
  const d=lista[lista.length-1];
 
  document.getElementById("marca").value=d.marca;
-
  carregarModelos();
-
  document.getElementById("modelo").value=d.modelo;
-
  document.getElementById("perfil").value=d.perfil;
 
  criarControles(d.valores);
-
- alert("Configuração carregada!");
-
+ document.getElementById("resultado").innerHTML=
+ `<div class="resultado"><h3>✅ CONFIGURAÇÃO CARREGADA</h3><p>Última configuração recuperada.</p></div>`;
 }
 
 function padrao(){
-
  document.getElementById("perfil").value="equilibrado";
-
  criarControles(perfis.equilibrado);
-
  document.getElementById("resultado").innerHTML="";
-
+ ultimoResultado=null;
 }
 
 function mostrarSalvas(){
-
- const lista=JSON.parse(
- localStorage.getItem("sensipro")||"[]"
- );
-
+ const lista=JSON.parse(localStorage.getItem("sensipro")||"[]");
  const area=document.getElementById("salvas");
 
  if(!lista.length){
@@ -394,30 +344,21 @@ function mostrarSalvas(){
 
  area.innerHTML=lista.map((d,i)=>`
  <div class="item">
- <strong>${i+1}. ${d.marca||"Aparelho não informado"}</strong>
- <p>${d.modelo||"Modelo não informado"}</p>
- <small>${d.perfil} • ${d.data}</small>
+ <strong>${i+1}. ${escapar(d.marca||"Aparelho não informado")}</strong>
+ <p>${escapar(d.modelo||"Modelo não informado")}</p>
+ <small>${escapar(d.perfil)} • ${escapar(d.data)}</small>
  </div>
  `).join("");
-
 }
 
 function apagarHistorico(){
-
- if(!confirm("Deseja apagar todas as configurações salvas?")){
- return;
- }
-
+ if(!confirm("Deseja apagar todas as configurações salvas?"))return;
  localStorage.removeItem("sensipro");
-
  mostrarSalvas();
-
 }
 
 criarControles();
-
 mostrarSalvas();
-
 </script>
 
 </body>
